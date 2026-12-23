@@ -1,0 +1,39 @@
+# Backend - Maven compiled files
+backend/target/
+
+# Frontend - Dependencies and build files
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/.vite/
+frontend/*.tsbuildinfo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local Spring Boot configuration
+**/application-local.properties
+**/application-local.yml
+**/application-local.yaml
+
+# Local scripts containing credentials
+start-local.cmd
+start-local.ps1
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# Log files
+*.log
+logs/
+
+# Operating system files
+.DS_Store
+Thumbs.db
