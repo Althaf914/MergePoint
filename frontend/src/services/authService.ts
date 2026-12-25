@@ -1,31 +1,38 @@
-import { apiRequest } from "./api";
+import api from './api'
 
-import type { RegisterRequest, LoginRequest, UserResponse, AuthResponse } from "../types/auth";
+import type {
+    User,
+    RegisterRequest,
+    LoginRequest,
+    AuthResponse
+} from '../types/auth'
 
-export function registerUser(data: RegisterRequest){
+export async function registerUser(data: RegisterRequest){
 
-    return apiRequest<UserResponse>(
-        '/api/auth/register',
-        'POST',
-        data
+    const response= await api.post<User>(
+        '/auth/register', data
     )
+
+    return response.data
 }
 
-export function loginUser(data: LoginRequest){
+export async function loginUser(data: LoginRequest){
 
-    return apiRequest<AuthResponse>(
-        '/api/auth/login',
-        'POST',
-        data
+    const response= await api.post<AuthResponse>(
+        '/auth/login', data
     )
+
+    return response.data
 }
 
-export function getCurrentUser(token: string){
+export async function getCurrentUser(token: string){
 
-    return apiRequest<UserResponse>(
-        '/api/auth/me',
-        'GET',
-        undefined,
-        token
-    )
+    const response= await api.get<User>(
+        '/auth/me', {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    })
+
+    return response.data
 }

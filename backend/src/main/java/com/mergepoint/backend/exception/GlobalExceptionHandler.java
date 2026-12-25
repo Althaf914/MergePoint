@@ -12,13 +12,12 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
 @RestControllerAdvice
-public class GlobalExceptionHandler {
+public class GlobalExceptionHandler{
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ApiError> handleValidation(
-            MethodArgumentNotValidException exception) {
+    public ResponseEntity<ApiError> handleValidation(MethodArgumentNotValidException exception){
 
-        Map<String, String> errors = new HashMap<>();
+        Map<String, String> errors= new HashMap<>();
 
         exception.getBindingResult().getFieldErrors()
             .forEach(error ->
@@ -34,22 +33,8 @@ public class GlobalExceptionHandler {
         );
     }
 
-    @ExceptionHandler(ConflictException.class)
-    public ResponseEntity<ApiError> handleConflict(
-            ConflictException exception) {
-
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(
-            new ApiError(
-                exception.getCode(),
-                exception.getMessage(),
-                Map.of()
-            )
-        );
-    }
-
     @ExceptionHandler(BadRequestException.class)
-    public ResponseEntity<ApiError> handleBadRequest(
-            BadRequestException exception) {
+    public ResponseEntity<ApiError> handleBadRequest(BadRequestException exception){
 
         return ResponseEntity.badRequest().body(
             new ApiError(
@@ -60,22 +45,32 @@ public class GlobalExceptionHandler {
         );
     }
 
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<ApiError> handleConflict(ConflictException exception){
+
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(
+            new ApiError(
+                exception.getCode(),
+                exception.getMessage(),
+                Map.of()
+            )
+        );
+    }
+
     @ExceptionHandler(BadCredentialsException.class)
-    public ResponseEntity<ApiError> handleBadCredentials(
-            BadCredentialsException exception) {
+    public ResponseEntity<ApiError> handleBadCredentials(BadCredentialsException exception){
 
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
             new ApiError(
                 "INVALID_CREDENTIALS",
-                "Authentication failed",
+                "Invalid email or password",
                 Map.of()
             )
         );
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<ApiError> handleDataConflict(
-            DataIntegrityViolationException exception) {
+    public ResponseEntity<ApiError> handleDataConflict(DataIntegrityViolationException exception){
 
         return ResponseEntity.status(HttpStatus.CONFLICT).body(
             new ApiError(
@@ -87,8 +82,7 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<ApiError> handleInvalidRequest(
-            HttpMessageNotReadableException exception) {
+    public ResponseEntity<ApiError> handleInvalidRequest(HttpMessageNotReadableException exception){
 
         return ResponseEntity.badRequest().body(
             new ApiError(

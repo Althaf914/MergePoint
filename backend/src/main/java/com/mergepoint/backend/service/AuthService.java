@@ -7,6 +7,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,65 +23,55 @@ import com.mergepoint.backend.security.JwtService;
 public class AuthService {
 
     private final UserRepository userRepository;
-    private final PasswordEncoder passwordEncoder;
     private final UserMapper userMapper;
+    private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
 
     public AuthService(
             UserRepository userRepository,
-            PasswordEncoder passwordEncoder,
             UserMapper userMapper,
+            PasswordEncoder passwordEncoder,
             AuthenticationManager authenticationManager,
-            JwtService jwtService) {
+            JwtService jwtService){
 
-        this.userRepository = userRepository;
-        this.passwordEncoder = passwordEncoder;
-        this.userMapper = userMapper;
-        this.authenticationManager = authenticationManager;
-        this.jwtService = jwtService;
-    }
-
-    private void validatePasswordLength(String password) {
-
-        if (password.getBytes(StandardCharsets.UTF_8).length > 72) {
-            throw new BadRequestException(
-                "Password must not exceed 72 bytes"
-            );
-        }
+        this.userRepository= userRepository;
+        this.userMapper= userMapper;
+        this.passwordEncoder= passwordEncoder;
+        this.authenticationManager= authenticationManager;
+        this.jwtService= jwtService;
     }
 
     @Transactional
-    public UserResponse register(RegisterRequest request) {
+    public UserResponse register(RegisterRequest request){
 
-        String email = request.getEmail().trim()
+        String name= request.getName().trim();
+        String email= request.getEmail().trim()
                 .toLowerCase(Locale.ROOT);
-
-        String name = request.getName().trim();
 
         validatePasswordLength(request.getPassword());
 
-        if (userRepository.existsByEmail(email)) {
+        if(userRepository.existsByEmail(email)){
+
             throw new ConflictException(
                 "EMAIL_ALREADY_EXISTS",
                 "Email already exists"
             );
         }
 
-        String passwordHash =
-                passwordEncoder.encode(request.getPassword());
+        String passwordHash= passwordEncoder.encode(request.getPassword());
 
-        User user = new User(name, email, passwordHash);
+        User user= new User(name, email, passwordHash);
 
-        User savedUser = userRepository.saveAndFlush(user);
+        User savedUser= userRepository.saveAndFlush(user);
 
         return userMapper.toResponse(savedUser);
     }
 
-    @Transactional(readOnly = true)
-    public AuthResponse login(LoginRequest request) {
+    @Transactional
+    public AuthResponse login(LoginRequest request){
 
-        String email = request.getEmail().trim()
+        String email= request.getEmail().trim()
                 .toLowerCase(Locale.ROOT);
 
         validatePasswordLength(request.getPassword());
@@ -92,17 +83,19 @@ public class AuthService {
             )
         );
 
-        User user = userRepository.findByEmail(email)
+        User user= userRepository.findByEmail(email)
                 .orElseThrow(() ->
                     new BadCredentialsException("Invalid credentials")
                 );
 
-        String token = jwtService.generateToken(user);
+        String token= jwtService.generateToken(user);
+
+        UserResponse userResponse= userMapper.toResponse(user);
 
         return new AuthResponse(
             token,
             "Bearer",
-            userMapper.toResponse(user)
+            userResponse
         );
     }
 
@@ -111,9 +104,18 @@ public class AuthService {
 
         User user = userRepository.findById(userId)
                 .orElseThrow(() ->
-                    new BadCredentialsException("Authentication failed")
+                    new BadCredentialsException("User not found")
                 );
 
         return userMapper.toResponse(user);
+    }
+
+    private void validatePasswordLength(String password) {
+
+        if (password.getBytes(StandardCharsets.UTF_8).length > 72) {
+            throw new BadRequestException(
+                "Password must not exceed 72 bytes"
+            );
+        }
     }
 }

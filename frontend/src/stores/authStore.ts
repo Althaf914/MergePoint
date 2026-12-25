@@ -1,75 +1,59 @@
-import { ref, computed } from 'vue'
-import { defineStore } from 'pinia'
+import { defineStore } from "pinia";
+import { ref, computed} from 'vue';
+import axios from 'axios';
 
-import type {
-    RegisterRequest,
-    LoginRequest,
-    UserResponse
-} from '@/types/auth'
+import { registerUser, loginUser, getCurrentUser } from "../services/authService";
 
-import {
-    registerUser,
-    loginUser,
-    getCurrentUser
-} from '@/services/authService'
+import type { User, RegisterRequest, LoginRequest } from "../types/auth";
 
-import { ApiError } from '@/services/api'
+export const useAuthStore= defineStore('auth', () => {
 
-export const useAuthStore = defineStore('auth', () => {
+    const user= ref<User | null>(null);
+    const accessToken= ref('');
 
-    const user = ref<UserResponse | null>(null)
-
-    const accessToken = ref<string>('')
-
-    const isAuthenticated = computed(() => {
-        return accessToken.value !== ''
+    const isAuthenticated= computed(() => {
+        return Boolean(accessToken.value);
     })
 
-    async function register(data: RegisterRequest) {
-
-        return await registerUser(data)
+    async function register(data: RegisterRequest){
+        await registerUser(data);
     }
 
-    async function login(data: LoginRequest) {
+    async function login(data: LoginRequest){
+        
+        const response= await loginUser(data);
 
-        const response = await loginUser(data)
-
-        user.value = response.user
-
-        accessToken.value = response.accessToken
+        user.value= response.user;
+        accessToken.value= response.accessToken;
     }
 
     async function loadCurrentUser() {
+        
+        if(!accessToken.value){
+            return
+        }
 
-        const token = accessToken.value
+        const token= accessToken.value;
 
-        try {
+        try{
+            const currentUser= await getCurrentUser(token);
 
-            const currentUser = await getCurrentUser(token)
-
-            if (accessToken.value === token) {
-                user.value = currentUser
+            if(accessToken.value === token){
+                user.value= currentUser;
             }
+        }catch(error){
 
-        } catch (error) {
-
-            if (
-                error instanceof ApiError &&
-                error.status === 401 &&
-                accessToken.value === token
-            ) {
-                logout()
+            if(axios.isAxiosError(error) && error.response?.status===401 && accessToken.value === token){
+                logout();
             }
-
-            throw error
+            throw error;
         }
     }
 
-    function logout() {
+    function logout(){
 
-        user.value = null
-
-        accessToken.value = ''
+        user.value= null;
+        accessToken.value= '';
     }
 
     return {
@@ -81,4 +65,4 @@ export const useAuthStore = defineStore('auth', () => {
         loadCurrentUser,
         logout
     }
-})
+});

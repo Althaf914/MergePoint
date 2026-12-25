@@ -1,77 +1,53 @@
-import { ref, reactive } from 'vue'
+import { reactive } from 'vue';
 
-import type { RegisterRequest } from '@/types/auth'
+export function useAuthForm(){
 
-export function useAuthForm() {
-
-    const form = reactive<RegisterRequest>({
+    const form= reactive({
         name: '',
         email: '',
         password: ''
-    })
+    });
 
-    const errors = ref<Partial<Record<keyof RegisterRequest, string>>>({})
+    const errors= reactive({
+        name: '',
+        email: '',
+        password: ''
+    });
 
-    function resetForm() {
+    function resetForm(){
+        form.name= '';
+        form.email= '';
+        form.password= '';
 
-        form.name = ''
-        form.email = ''
-        form.password = ''
-
-        errors.value = {}
+        errors.name= '';
+        errors.email= '';
+        errors.password= '';
     }
 
-    function validateForm(isRegister: boolean): boolean {
+    function validateForm(isRegister: boolean): boolean{
 
-        const newErrors:
-            Partial<Record<keyof RegisterRequest, string>> = {}
+    errors.name= ''
+    errors.email= ''
+    errors.password= ''
 
-        if (isRegister) {
-
-            if (!form.name.trim()) {
-                newErrors.name = 'Name is required'
-            } else if (form.name.length > 100) {
-                newErrors.name = 'Name cannot exceed 100 characters'
-            }
-        }
-
-        if (!form.email.trim()) {
-
-            newErrors.email = 'Email is required'
-
-        } else if (
-            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())
-        ) {
-
-            newErrors.email = 'Enter a valid email'
-
-        } else if (form.email.length > 254) {
-
-            newErrors.email = 'Email is too long'
-        }
-
-        if (!form.password.trim()) {
-
-            newErrors.password = 'Password is required'
-
-        } else if (
-            isRegister && form.password.length < 12
-        ) {
-
-            newErrors.password =
-                'Password must have at least 12 characters'
-
-        } else if (
-            new TextEncoder().encode(form.password).length > 72
-        ) {
-
-            newErrors.password = 'Password must not exceed 72 bytes'
-        }
-
-        errors.value = newErrors
-
-        return Object.keys(newErrors).length === 0
+    if(isRegister && !form.name.trim()){
+        errors.name = 'Name is required'
     }
+
+    if(!form.email.trim()){
+        errors.email= 'Email is required'
+    }else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)){
+        errors.email= 'Enter a valid email'
+    }
+
+    if(!form.password.trim()){
+        errors.password= 'Password is required'
+    }
+
+    return !errors.name
+        && !errors.email
+        && !errors.password
+}
 
     return {
         form,

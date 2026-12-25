@@ -33,20 +33,17 @@ import com.mergepoint.backend.security.CustomUserDetailsService;
 
 @Configuration
 @EnableWebSecurity
-public class SecurityConfig {
+public class SecurityConfig{
 
     @Bean
-    public PasswordEncoder passwordEncoder() {
+    public PasswordEncoder passwordEncoder(){
         return new BCryptPasswordEncoder();
     }
 
     @Bean
-    public AuthenticationManager authenticationManager(
-            CustomUserDetailsService userDetailsService,
-            PasswordEncoder passwordEncoder) {
+    public AuthenticationManager authenticationManager(CustomUserDetailsService userDetailsService, PasswordEncoder passwordEncoder){
 
-        DaoAuthenticationProvider provider =
-                new DaoAuthenticationProvider(userDetailsService);
+        DaoAuthenticationProvider provider= new DaoAuthenticationProvider(userDetailsService);
 
         provider.setPasswordEncoder(passwordEncoder);
 
@@ -54,12 +51,11 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecretKey jwtSecretKey(
-            @Value("${app.jwt.secret}") String secret) {
+    public SecretKey jwtSecretKey(@Value("${app.jwt.secret}") String secret){
 
-        byte[] keyBytes = Base64.getDecoder().decode(secret);
+        byte[] keyBytes= Base64.getDecoder().decode(secret);
 
-        if (keyBytes.length < 32) {
+        if(keyBytes.length < 32){
             throw new IllegalArgumentException(
                 "JWT secret must contain at least 32 bytes"
             );
@@ -69,7 +65,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    public JwtEncoder jwtEncoder(SecretKey secretKey) {
+    public JwtEncoder jwtEncoder(SecretKey secretKey){
 
         return NimbusJwtEncoder.withSecretKey(secretKey)
                 .algorithm(MacAlgorithm.HS256)
@@ -77,15 +73,11 @@ public class SecurityConfig {
     }
 
     @Bean
-    public JwtDecoder jwtDecoder(
-            SecretKey secretKey,
-            @Value("${app.jwt.issuer}") String issuer,
-            @Value("${app.jwt.audience}") String audience) {
+    public JwtDecoder jwtDecoder(SecretKey secretKey, @Value("${app.jwt.issuer}") String issuer, @Value("${app.jwt.audience}") String audience){
 
-        NimbusJwtDecoder decoder = NimbusJwtDecoder
-                .withSecretKey(secretKey)
-                .macAlgorithm(MacAlgorithm.HS256)
-                .build();
+        NimbusJwtDecoder decoder= NimbusJwtDecoder.withSecretKey(secretKey)
+                    .macAlgorithm(MacAlgorithm.HS256)
+                    .build();
 
         decoder.setJwtValidator(
             new DelegatingOAuth2TokenValidator<>(
@@ -98,8 +90,7 @@ public class SecurityConfig {
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
 
         http
             .csrf(AbstractHttpConfigurer::disable)
@@ -115,7 +106,6 @@ public class SecurityConfig {
             .httpBasic(AbstractHttpConfigurer::disable)
 
             .authorizeHttpRequests(auth -> auth
-
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/auth/register",

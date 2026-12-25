@@ -1,0 +1,5 @@
+set "JAVA_HOME=C:\Program Files\Eclipse Adoptium\jdk-21.0.4.7-hotspot"
+set "PATH=%JAVA_HOME%\bin;%PATH%"
+
+powershell -NoProfile -Command "$b = New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); [Convert]::ToBase64String($b)"
+set "JWT_SECRET=YOUR_GENERATED_VALUE"

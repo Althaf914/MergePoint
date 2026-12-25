@@ -1,0 +1,139 @@
+{
+  "planHash": "8968bb0a08dd35bc879668723aca17633828e9fc51f701b9f2f1062fdf65fb75",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-25T10:15:24.3459742Z",
+  "retryCount": 2,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "frontend-builds",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": false,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 1,
+        "outputSample": "\r\n\u003E frontend@0.0.0 build\r\n\u003E run-p type-check \u0022build-only {@}\u0022 --\r\n\r\n\u0027run-p\u0027 is not recognized as an internal or external command,\r\noperable program or batch file.\r\n",
+        "durationMs": 507
+      },
+      {
+        "name": "home-route-serves",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": false,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 1,
+        "outputSample": "server exited before responding (exit=1)\n--- server output ---\n\r\n\u003E frontend@0.0.0 dev\r\n\u003E vite --host 127.0.0.1\r\n\r\n\u001B[31mfailed to load config from C:\\Recruit CRM\\Project\\mergePoint\\frontend\\vite.config.ts\u001B[39m\r\n\u001B[31merror when starting dev server:\r\nError: Cannot find package \u0027C:\\Recruit CRM\\Project\\mergePoint\\frontend\\node_modules\\vite\\index.js\u0027 imported from C:\\Recruit CRM\\Project\\mergePoint\\frontend\\vite.config.ts.timestamp-1798193722826-40bd7379ece69.mjs\r\n    at legacyMainResolve (node:internal/modules/esm/resolve:205:26)\r\n    at packageResolve (node:internal/modules/esm/resolve:778:12)\r\n    at moduleResolve (node:internal/modules/esm/resolve:855:18)\r\n    at defaultResolve (node:internal/modules/esm/resolve:985:11)\r\n    at #cachedDefaultResolve (node:internal/modules/esm/loader:731:20)\r\n    at ModuleLoader.resolve (node:internal/modules/esm/loader:708:38)\r\n    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:310:38)\r\n    at ModuleJob._link (node:internal/modules/esm/module_job:182:49)\u001B[39m\r\n",
+        "durationMs": 2322
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": false,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 1,
+        "outputSample": "\r\n\u003E frontend@0.0.0 test:unit\r\n\u003E vitest --run\r\n\r\n\u0027vitest\u0027 is not recognized as an internal or external command,\r\noperable program or batch file.\r\n",
+        "durationMs": 401,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 0,
+          "testsPassed": 0,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": true
+        }
+      }
+    ],
+    "executions": [
+      {
+        "source": "frontend-builds",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\Recruit CRM\\Project\\mergePoint\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v22.22.2",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "10.9.7",
+        "cleanup": {
+          "RootProcessId": 31648,
+          "Completed": true,
+          "ProcessesObserved": 6,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      },
+      {
+        "source": "home-route-serves",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "dev",
+          "--",
+          "--host",
+          "127.0.0.1"
+        ],
+        "cwd": "C:\\Recruit CRM\\Project\\mergePoint\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v22.22.2",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "10.9.7",
+        "cleanup": {
+          "RootProcessId": 58160,
+          "Completed": true,
+          "ProcessesObserved": 8,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "args": [
+          "run",
+          "test:unit",
+          "--",
+          "--run"
+        ],
+        "cwd": "C:\\Recruit CRM\\Project\\mergePoint\\frontend",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v22.22.2",
+        "packageManager": "npm",
+        "packageManagerExecutable": "C:\\Program Files\\nodejs\\npm.cmd",
+        "packageManagerVersion": "10.9.7",
+        "cleanup": {
+          "RootProcessId": 52640,
+          "Completed": true,
+          "ProcessesObserved": 6,
+          "ProcessesTerminated": 1,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}
