@@ -12,84 +12,92 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.*;
 
 @RestControllerAdvice
-public class GlobalExceptionHandler{
+public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ApiError> handleValidation(MethodArgumentNotValidException exception){
+    public ResponseEntity<ApiError> handleValidation(MethodArgumentNotValidException exception) {
 
-        Map<String, String> errors= new HashMap<>();
+        Map<String, String> errors = new HashMap<>();
 
         exception.getBindingResult().getFieldErrors()
-            .forEach(error ->
-                errors.put(error.getField(), error.getDefaultMessage())
-            );
+                .forEach(error -> errors.put(error.getField(), error.getDefaultMessage()));
 
         return ResponseEntity.badRequest().body(
-            new ApiError(
-                "VALIDATION_ERROR",
-                "Validation failed",
-                errors
-            )
-        );
+                new ApiError(
+                        "VALIDATION_ERROR",
+                        "Validation failed",
+                        errors));
     }
 
     @ExceptionHandler(BadRequestException.class)
-    public ResponseEntity<ApiError> handleBadRequest(BadRequestException exception){
+    public ResponseEntity<ApiError> handleBadRequest(BadRequestException exception) {
 
         return ResponseEntity.badRequest().body(
-            new ApiError(
-                "BAD_REQUEST",
-                exception.getMessage(),
-                Map.of()
-            )
-        );
+                new ApiError(
+                        "BAD_REQUEST",
+                        exception.getMessage(),
+                        Map.of()));
     }
 
     @ExceptionHandler(ConflictException.class)
-    public ResponseEntity<ApiError> handleConflict(ConflictException exception){
+    public ResponseEntity<ApiError> handleConflict(ConflictException exception) {
 
         return ResponseEntity.status(HttpStatus.CONFLICT).body(
-            new ApiError(
-                exception.getCode(),
-                exception.getMessage(),
-                Map.of()
-            )
-        );
+                new ApiError(
+                        exception.getCode(),
+                        exception.getMessage(),
+                        Map.of()));
     }
 
     @ExceptionHandler(BadCredentialsException.class)
-    public ResponseEntity<ApiError> handleBadCredentials(BadCredentialsException exception){
+    public ResponseEntity<ApiError> handleBadCredentials(BadCredentialsException exception) {
 
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(
-            new ApiError(
-                "INVALID_CREDENTIALS",
-                "Invalid email or password",
-                Map.of()
-            )
-        );
+                new ApiError(
+                        "INVALID_CREDENTIALS",
+                        "Invalid email or password",
+                        Map.of()));
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<ApiError> handleDataConflict(DataIntegrityViolationException exception){
+    public ResponseEntity<ApiError> handleDataConflict(DataIntegrityViolationException exception) {
 
         return ResponseEntity.status(HttpStatus.CONFLICT).body(
-            new ApiError(
-                "DATA_CONFLICT",
-                "Request conflicts with existing data",
-                Map.of()
-            )
-        );
+                new ApiError(
+                        "DATA_CONFLICT",
+                        "Request conflicts with existing data",
+                        Map.of()));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<ApiError> handleInvalidRequest(HttpMessageNotReadableException exception){
+    public ResponseEntity<ApiError> handleInvalidRequest(HttpMessageNotReadableException exception) {
 
         return ResponseEntity.badRequest().body(
-            new ApiError(
-                "INVALID_REQUEST",
-                "Invalid request body",
-                Map.of()
-            )
-        );
+                new ApiError(
+                        "INVALID_REQUEST",
+                        "Invalid request body",
+                        Map.of()));
+    }
+
+    @ExceptionHandler(NotFoundException.class)
+    public ResponseEntity<ApiError> handleNotFound(
+            NotFoundException ex) {
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ApiError(
+                        "NOT_FOUND",
+                        ex.getMessage(),
+                        Map.of()));
+    }
+
+    @ExceptionHandler(ForbiddenException.class)
+    public ResponseEntity<ApiError> handleForbidden(
+            ForbiddenException ex) {
+
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(new ApiError(
+                        "FORBIDDEN",
+                        ex.getMessage(),
+                        Map.of()));
     }
 }

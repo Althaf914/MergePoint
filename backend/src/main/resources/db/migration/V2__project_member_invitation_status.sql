@@ -1,0 +1,5 @@
+ALTER TABLE project_members
+ADD COLUMN membership_status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE';
+
+ALTER TABLE project_members
+MODIFY COLUMN joined_at DATETIME(6) NULL DEFAULT NULL;

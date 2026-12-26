@@ -3,6 +3,7 @@ import { useAuthStore } from '../stores/authStore'
 
 import AuthView from '../views/AuthView.vue'
 import HomeView from '../views/HomeView.vue'
+import ProjectView from '../views/ProjectView.vue'
 
 const router= createRouter({
     history: createWebHashHistory(),
@@ -24,6 +25,12 @@ const router= createRouter({
             path: '/',
             name: 'home',
             component: HomeView,
+            meta: { requiresAuth: true }
+        },
+        {
+            path: '/projects/:projectId',
+            name: 'project',
+            component: ProjectView,
             meta: { requiresAuth: true }
         }
     ]

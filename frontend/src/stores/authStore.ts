@@ -9,7 +9,9 @@ import type { User, RegisterRequest, LoginRequest } from "../types/auth";
 export const useAuthStore= defineStore('auth', () => {
 
     const user= ref<User | null>(null);
-    const accessToken= ref('');
+    const accessToken= ref(
+        sessionStorage.getItem('accessToken') || ''
+    );
 
     const isAuthenticated= computed(() => {
         return Boolean(accessToken.value);
@@ -25,6 +27,8 @@ export const useAuthStore= defineStore('auth', () => {
 
         user.value= response.user;
         accessToken.value= response.accessToken;
+
+        sessionStorage.setItem('accessToken', response.accessToken);
     }
 
     async function loadCurrentUser() {
@@ -54,6 +58,8 @@ export const useAuthStore= defineStore('auth', () => {
 
         user.value= null;
         accessToken.value= '';
+
+        sessionStorage.removeItem('accessToken')
     }
 
     return {
