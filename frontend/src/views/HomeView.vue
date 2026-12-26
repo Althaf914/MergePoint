@@ -27,7 +27,8 @@ const errorMessage = ref('')
 const form = reactive<CreateProjectRequest>({
     name: '',
     description: '',
-    visibility: 'PUBLIC'
+    visibility: 'PUBLIC',
+    githubUrl: ''
 })
 
 const displayedProjects = computed(() => {
@@ -86,12 +87,14 @@ async function handleCreateProject() {
         await projectStore.createProject({
             name: form.name.trim(),
             description: form.description.trim(),
-            visibility: form.visibility
+            visibility: form.visibility,
+            githubUrl: form.githubUrl.trim()
         })
 
         form.name = ''
         form.description = ''
         form.visibility = 'PUBLIC'
+        form.githubUrl= ''
 
         showCreateForm.value = false
         activeTab.value = 'mine'
@@ -197,6 +200,21 @@ function handleLogout() {
                         <option value="PRIVATE">Private</option>
                     </select>
                 </div>
+
+                <div>
+                    <label for="githubUrl">
+                        GitHub Repository URL (Optional)
+                    </label>
+
+                    <InputText
+                        id="githubUrl"
+                        v-model="form.githubUrl"
+                        type="url"
+                        maxlength="500"
+                        placeholder="https://github.com/username/repository"
+                        class="w-full"
+                    />
+            </div>
 
                 <div class="flex gap-2">
 

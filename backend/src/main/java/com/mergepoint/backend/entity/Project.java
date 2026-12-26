@@ -31,6 +31,9 @@ public class Project {
     @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Column(name = "github_url", length = 500)
+    private String githubUrl;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, columnDefinition = "VARCHAR(20)")
     private ProjectVisibility visibility;
@@ -44,11 +47,12 @@ public class Project {
 
     public Project(){}
 
-    public Project(String name, String description, ProjectVisibility visibility, User createdBy) {
+    public Project(String name, String description, ProjectVisibility visibility, User createdBy, String githubUrl) {
         this.name= name;
         this.description= description;
         this.visibility= visibility;
         this.createdBy= createdBy;
+        this.githubUrl= githubUrl;
         this.createdAt= LocalDateTime.now(ZoneOffset.UTC);
     }
 
@@ -74,6 +78,10 @@ public class Project {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public String getGithubUrl() {
+        return githubUrl;
     }
 
     

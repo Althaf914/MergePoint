@@ -16,9 +16,10 @@ public class ProjectResponse {
     private LocalDateTime createdAt;
     private ProjectRole myRole;
     private MembershipStatus membershipStatus;
+    private String githubUrl;
     
     public ProjectResponse(Long id, String name, String description, ProjectVisibility visibility, Long createdBy,
-            LocalDateTime createdAt, ProjectRole myRole, MembershipStatus membershipStatus) {
+            LocalDateTime createdAt, ProjectRole myRole, MembershipStatus membershipStatus, String githubUrl) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -27,6 +28,7 @@ public class ProjectResponse {
         this.createdAt = createdAt;
         this.myRole = myRole;
         this.membershipStatus = membershipStatus;
+        this.githubUrl= githubUrl;
     }
 
     public Long getId() {
@@ -61,5 +63,9 @@ public class ProjectResponse {
         return membershipStatus;
     }
 
+    public String getGithubUrl() {
+        return githubUrl;
+    }
 
+    
 }

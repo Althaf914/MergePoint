@@ -12,13 +12,15 @@ export interface Project{
     createdBy: number,
     createdAt: string,
     myRole: ProjectRole | null,
-    membershipStatus: MembershipStatus | null
+    membershipStatus: MembershipStatus | null,
+    githubUrl: string | null
 }
 
 export interface CreateProjectRequest{
     name: string,
     description: string,
-    visibility: ProjectVisibility
+    visibility: ProjectVisibility,
+    githubUrl: string
 }
 
 export interface InviteMemberRequest{

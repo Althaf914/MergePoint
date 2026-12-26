@@ -39,11 +39,18 @@ public class ProjectService {
 
                 User user = findUser(userId);
 
+                String githubUrl = request.getGithubUrl();
+
+                if (githubUrl != null && githubUrl.isBlank()) {
+                        githubUrl = null;
+                }
+
                 Project project = new Project(
                                 request.getName().trim(),
                                 request.getDescription().trim(),
                                 request.getVisibility(),
-                                user);
+                                user, githubUrl
+                );
 
                 project = projectRepository.save(project);
 

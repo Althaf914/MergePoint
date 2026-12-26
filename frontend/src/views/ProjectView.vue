@@ -137,13 +137,33 @@ async function handleLeave() {
 
         <div v-if="project">
 
+            <!-- Project Details -->
+
             <div class="border-b py-4">
 
                 <h1 class="text-2xl font-bold">
                     {{ project.name }}
                 </h1>
 
-                <p class="my-2">{{ project.description }}</p>
+                <p class="my-2">
+                    {{ project.description }}
+                </p>
+
+                <!-- GitHub Repository -->
+
+                <p v-if="project.githubUrl" class="my-2">
+
+                    <a
+                        :href="project.githubUrl"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-blue-600"
+                    >
+                        <i class="pi pi-github"></i>
+                        View GitHub Repository
+                    </a>
+
+                </p>
 
                 <p>Visibility: {{ project.visibility }}</p>
 
@@ -178,6 +198,8 @@ async function handleLeave() {
                 />
 
             </div>
+
+            <!-- Invite Member -->
 
             <section
                 v-if="project.myRole === 'OWNER'"
@@ -233,7 +255,10 @@ async function handleLeave() {
                     />
 
                 </form>
+
             </section>
+
+            <!-- Project Members -->
 
             <section
                 v-if="project.membershipStatus === 'ACTIVE'"
@@ -249,6 +274,7 @@ async function handleLeave() {
                     <table class="w-full text-left">
 
                         <thead>
+
                             <tr class="border-b">
 
                                 <th class="p-2">Name</th>
@@ -264,6 +290,7 @@ async function handleLeave() {
                                 </th>
 
                             </tr>
+
                         </thead>
 
                         <tbody>
@@ -274,9 +301,17 @@ async function handleLeave() {
                                 class="border-b"
                             >
 
-                                <td class="p-2">{{ member.name }}</td>
-                                <td class="p-2">{{ member.email }}</td>
-                                <td class="p-2">{{ member.role }}</td>
+                                <td class="p-2">
+                                    {{ member.name }}
+                                </td>
+
+                                <td class="p-2">
+                                    {{ member.email }}
+                                </td>
+
+                                <td class="p-2">
+                                    {{ member.role }}
+                                </td>
 
                                 <td class="p-2">
                                     {{ member.membershipStatus }}

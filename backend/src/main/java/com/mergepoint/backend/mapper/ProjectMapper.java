@@ -34,7 +34,8 @@ public class ProjectMapper {
                 project.getCreatedBy().getId(),
                 project.getCreatedAt(),
                 role,
-                status
+                status,
+                project.getGithubUrl()
         );
     }
 
